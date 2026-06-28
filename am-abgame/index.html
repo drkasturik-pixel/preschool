@@ -37,7 +37,7 @@ h2 {
 }
 
 #imageBox img {
-    max-width: 150px;
+    max-width: 140px;
     height: auto;
     margin: 10px auto;
 }
@@ -45,12 +45,12 @@ h2 {
 .options {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .option {
     background: #FFD27F;
-    padding: 20px;
+    padding: 18px;
     font-size: 24px;
     cursor: pointer;
     border-radius: 10px;
@@ -118,9 +118,8 @@ h2 {
 
 </div>
 
-<!-- Audio -->
+<!-- Wrong Sound -->
 <audio id="wrongSound" src="assets/wrong.mp3"></audio>
-<audio id="bgMusic" src="assets/background-music.mp3" loop></audio>
 
 <script>
 
@@ -158,7 +157,6 @@ function loadQuestion(){
 
     const q = rounds[index];
 
-    /* Instruction switch */
     let instructionText = (index < 4) ?
     "Look at the picture. Click the correct letter to complete the '-am' word." :
     "Look at the picture. Click the correct letter to complete the '-ab' word.";
@@ -167,10 +165,8 @@ function loadQuestion(){
 
     speak(instructionText);
 
-    /* Image */
     document.getElementById("wordImage").src = "assets/" + q.word + ".png";
 
-    /* Options */
     let optionsHTML="";
     q.options.forEach(letter=>{
         optionsHTML += `<div class="option" onclick="check('${letter}')">${letter}</div>`;
@@ -210,12 +206,8 @@ function check(letter){
 /* Speech */
 function speak(text){
     let msg = new SpeechSynthesisUtterance(text);
+    speechSynthesis.cancel(); // stop overlap on some devices
     speechSynthesis.speak(msg);
-
-    /* Start music after instruction */
-    msg.onend = () => {
-        document.getElementById("bgMusic").play();
-    }
 }
 
 /* End */
