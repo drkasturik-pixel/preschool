@@ -14,7 +14,6 @@ body {
     overflow: hidden;
 }
 
-/* Logo Screen */
 #logoScreen {
     position: fixed;
     width: 100%;
@@ -25,7 +24,6 @@ body {
     align-items: center;
 }
 
-/* Main Game */
 #gameContainer {
     display: none;
     padding: 10px;
@@ -38,7 +36,6 @@ h2 {
 
 #imageBox img {
     max-width: 140px;
-    height: auto;
     margin: 10px auto;
 }
 
@@ -61,7 +58,6 @@ h2 {
     background: #FFB84D;
 }
 
-/* Feedback */
 #cross {
     position: absolute;
     right: 10px;
@@ -78,7 +74,6 @@ h2 {
     display: none;
 }
 
-/* Replay */
 #replayBtn {
     display: none;
     margin-top: 10px;
@@ -93,15 +88,12 @@ h2 {
 
 <body>
 
-<!-- Logo -->
 <div id="logoScreen">
     <img src="assets/innovine-logo.png" width="200">
 </div>
 
-<!-- Confetti -->
 <img id="confetti" src="assets/confetti.gif">
 
-<!-- Game -->
 <div id="gameContainer">
 
 <h2 id="instruction"></h2>
@@ -118,20 +110,18 @@ h2 {
 
 </div>
 
-<!-- Wrong Sound -->
 <audio id="wrongSound" src="assets/wrong.mp3"></audio>
 
 <script>
 
+/* Questions */
 const rounds = [
 
-/* AM WORDS */
 {word:"jam", correct:"j", options:["j","d","f"]},
 {word:"dam", correct:"d", options:["d","c","r"]},
 {word:"ram", correct:"r", options:["r","h","c"]},
 {word:"yam", correct:"y", options:["y","j","n"]},
 
-/* AB WORDS */
 {word:"cab", correct:"c", options:["c","l","t"]},
 {word:"lab", correct:"l", options:["l","c","r"]},
 {word:"tab", correct:"t", options:["t","h","c"]},
@@ -139,6 +129,15 @@ const rounds = [
 ];
 
 let index = 0;
+
+/* Shuffle function */
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
 
 /* Start after logo */
 setTimeout(() => {
@@ -167,8 +166,11 @@ function loadQuestion(){
 
     document.getElementById("wordImage").src = "assets/" + q.word + ".png";
 
-    let optionsHTML="";
-    q.options.forEach(letter=>{
+    /* Shuffle options */
+    let shuffledOptions = shuffle([...q.options]);
+
+    let optionsHTML = "";
+    shuffledOptions.forEach(letter=>{
         optionsHTML += `<div class="option" onclick="check('${letter}')">${letter}</div>`;
     });
 
@@ -206,7 +208,7 @@ function check(letter){
 /* Speech */
 function speak(text){
     let msg = new SpeechSynthesisUtterance(text);
-    speechSynthesis.cancel(); // stop overlap on some devices
+    speechSynthesis.cancel();
     speechSynthesis.speak(msg);
 }
 
